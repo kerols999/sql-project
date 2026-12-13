@@ -1,3 +1,4 @@
+[readme.md](https://github.com/user-attachments/files/36297302/readme.md)
 # SQL Sales Exploratory Data Analysis (EDA) & Advanced Analytics
 
 A comprehensive **SQL Server (T-SQL)** analytics project covering **Exploratory Data Analysis (EDA)**, **Advanced Business Analytics**, and reusable **Customer & Product Reporting Views** on a star-schema retail sales dataset (`60,398` transactions from `2010-12-29` to `2014-01-28`).
@@ -34,7 +35,7 @@ The analysis is built on three relational tables representing **\$29.36M** in to
 
 ## Project Roadmap & Workflow
 
-### 1. Exploratory Data Analysis (EDA)
+### 1. Exploratory Data Analysis (`scripts/EDA.sql`)
 1. **Database Exploration:** Inspected tables, schemas, and column metadata using `INFORMATION_SCHEMA.COLUMNS`.
 2. **Dimensions Exploration:** Identified distinct categories, subcategories, product lines, and customer countries.
 3. **Date Exploration:** Determined dataset boundaries (`2010-12-29` to `2014-01-28`) and customer age extremes.
@@ -42,15 +43,17 @@ The analysis is built on three relational tables representing **\$29.36M** in to
 5. **Magnitude Analysis:** Evaluated revenue, order volume, and customer distribution across countries and product categories.
 6. **Ranking Analysis (`Top N` / `Bottom N`):** Identified highest- and lowest-performing products and top revenue-generating customers.
 
-### 2. Advanced Analytics
-7. **Change-Over-Time (Trends):** Tracked monthly and yearly sales trajectories using `DATETRUNC(month, order_date)`.
-8. **Cumulative Analysis:** Computed running total sales over time with `SUM() OVER (ORDER BY order_date)`.
-9. **Performance Analysis:** Compared each product's yearly sales against both its historical average (`AVG() OVER`) and prior-year sales (`LAG() OVER`) for Year-over-Year (YoY) growth tracking.
-10. **Part-to-Whole (Proportional) Analysis:** Calculated each category's percentage contribution to total revenue.
-11. **Data Segmentation:** Grouped customers into behavioral tiers (`VIP`, `Regular`, `New`) and age brackets, and segmented products by cost/price ranges.
-12. **Reporting (`Views`):** Built two production-ready SQL Views consolidating customer and product KPIs:
-    - **Customer Report (`report_customers`):** Aggregates `total_orders`, `total_sales`, `total_quantity`, `total_products`, `lifespan` (months), `recency`, `avg_order_value` (AOV), and `avg_monthly_spend`.
-    - **Product Report (`report_products`):** Aggregates product-level revenue, order counts, `lifespan`, `recency_in_month`, `avg_selling_price`, and performance segments.
+### 2. Advanced Analytics (`scripts/`)
+7. **Change-Over-Time (`change-over-time-analysis.sql`):** Tracked monthly and yearly sales trajectories using `DATETRUNC(month, order_date)`.
+8. **Cumulative Analysis (`cumulative-analysis.sql`):** Computed running total sales over time with `SUM() OVER (ORDER BY order_date)`.
+9. **Performance Analysis (`performance_analysis.sql`):** Compared each product's yearly sales against both its historical average (`AVG() OVER`) and prior-year sales (`LAG() OVER`) for Year-over-Year (YoY) growth tracking.
+10. **Part-to-Whole Analysis (`part_to_whole_analysis.sql`):** Calculated each category's percentage contribution to total revenue.
+11. **Data Segmentation (`data_segmentation.sql`):** Grouped customers into behavioral tiers (`VIP`, `Regular`, `New`) and age brackets, and segmented products by cost/price ranges.
+
+### 3. Business Reports (`reports/`)
+12. **Customer & Product Reporting Views:**
+    - **`report_customers.sql`:** Consolidates customer demographics, behavioral segments (`VIP`, `Regular`, `New`), and KPIs (`total_orders`, `total_sales`, `total_quantity`, `total_products`, `lifespan`, `recency`, `avg_order_value`, `avg_monthly_spend`).
+    - **`report_products.sql`:** Consolidates product performance segments, revenue, order counts, `lifespan`, `recency_in_month`, and `avg_selling_price`.
 
 ---
 
@@ -74,12 +77,16 @@ sql-sales-eda-advanced-analytics/
 │   ├── dim_customers.csv
 │   ├── dim_products.csv
 │   └── fact_sales.csv
-├── scripts/
-│   ├── 01_eda/
-│   └── 02_advanced_analytics/
 ├── reports/
 │   ├── report_customers.sql
 │   └── report_products.sql
+├── scripts/
+│   ├── EDA.sql
+│   ├── change-over-time-analysis.sql
+│   ├── cumulative-analysis.sql
+│   ├── data_segmentation.sql
+│   ├── part_to_whole_analysis.sql
+│   └── performance_analysis.sql
 └── README.md
 ```
 
@@ -87,7 +94,7 @@ sql-sales-eda-advanced-analytics/
 
 ## How to Run
 
-1. Load `dim_customers.csv`, `dim_products.csv`, and `fact_sales.csv` into your SQL Server database (or query them from your existing `gold` schema).
-2. Run the scripts in `scripts/01_eda/` sequentially to reproduce the exploratory metrics.
-3. Run the scripts in `scripts/02_advanced_analytics/` for trend, cumulative, YoY performance, and segmentation analysis.
-4. Execute the scripts in `reports/` to create the `report_customers` and `report_products` views, then query them directly or connect them to **Power BI / Tableau**.
+1. Load the CSV files from `datasets/` (`dim_customers.csv`, `dim_products.csv`, `fact_sales.csv`) into your SQL Server database.
+2. Run `scripts/EDA.sql` to reproduce the exploratory data analysis metrics.
+3. Run the remaining analysis scripts in `scripts/` for trend, cumulative, YoY performance, part-to-whole, and segmentation insights.
+4. Execute `reports/report_customers.sql` and `reports/report_products.sql` to create the reporting views, then query them directly or connect them to **Power BI / Tableau**.
