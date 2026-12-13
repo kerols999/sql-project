@@ -1,4 +1,3 @@
-[readme.md](https://github.com/user-attachments/files/36297302/readme.md)
 # SQL Sales Exploratory Data Analysis (EDA) & Advanced Analytics
 
 A comprehensive **SQL Server (T-SQL)** analytics project covering **Exploratory Data Analysis (EDA)**, **Advanced Business Analytics**, and reusable **Customer & Product Reporting Views** on a star-schema retail sales dataset (`60,398` transactions from `2010-12-29` to `2014-01-28`).
